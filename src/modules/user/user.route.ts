@@ -1,8 +1,11 @@
-import { Router, type Request, type Response} from "express";
+import { Router, type NextFunction, type Request, type Response,} from "express";
 import { userController } from "./user.controller";
-import { pool } from "../../db";
+import auth from "../../middleware/auth";
+
 
  const router = Router();
+
+
 
 
 router.post("/", userController.createUser);
@@ -11,7 +14,7 @@ router.post("/", userController.createUser);
 
 // get all users
 
-router.get("/", userController.getAllUsers);
+router.get("/", auth(), userController.getAllUsers);
 
 // get single user
 router.get("/:id",userController.getSingleUser );

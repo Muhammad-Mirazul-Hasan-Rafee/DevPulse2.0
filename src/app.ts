@@ -32,7 +32,7 @@ app.use("/api/users", userRoute);
 app.use("/api/profile", profileRoute);
 app.use("/api/auth", authRoute);
 app.use(logger);
-// 9.02 = 2.47
+
 
 export default app;
 
